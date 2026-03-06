@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flow Auto-Pin</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Zoom Apps SDK from CDN -->
+  <script src="https://appssdk.zoom.us/sdk.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-icon">⛪</div>
+      <div class="header-text">
+        <h1>Flow Auto-Pin</h1>
+        <p class="subtitle">Automatic participant cycling</p>
+      </div>
+      <div class="connection-dot" id="connectionDot" title="SDK Status"></div>
+    </header>
+
+    <!-- Status Banner -->
+    <div class="status-banner" id="statusBanner">
+      <span class="status-icon">⏸</span>
+      <span class="status-text" id="statusText">Ready — waiting to start</span>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-section">
+      <button class="btn-primary" id="toggleBtn" disabled>
+        <span class="btn-icon" id="toggleIcon">▶</span>
+        <span id="toggleLabel">Start Cycling</span>
+      </button>
+
+      <div class="speed-control">
+        <label for="speedSlider">
+          Pin duration: <strong id="speedValue">7</strong>s
+        </label>
+        <input type="range" id="speedSlider" min="3" max="30" value="7" step="1">
+        <div class="speed-range">
+          <span>3s</span>
+          <span>30s</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Pin -->
+    <div class="current-pin-section" id="currentPinSection" style="display:none;">
+      <div class="section-label">Currently Pinned</div>
+      <div class="current-pin-card">
+        <div class="pin-avatar" id="pinAvatar">?</div>
+        <div class="pin-info">
+          <div class="pin-name" id="pinName">—</div>
+          <div class="pin-timer">
+            <div class="timer-bar">
+              <div class="timer-fill" id="timerFill"></div>
+            </div>
+            <span class="timer-text" id="timerText">0s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Participant List -->
+    <div class="participants-section">
+      <div class="section-header">
+        <span class="section-label">Participants with Video</span>
+        <span class="participant-count" id="participantCount">0</span>
+      </div>
+      <div class="participant-list" id="participantList">
+        <div class="empty-state">
+          <span class="empty-icon">📷</span>
+          <span>No participants with video detected</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <div class="log-section">
+      <div class="section-header">
+        <span class="section-label">Activity Log</span>
+        <button class="btn-small" id="clearLogBtn">Clear</button>
+      </div>
+      <div class="log-list" id="logList">
+        <div class="log-entry log-info">
+          <span class="log-time">--:--</span>
+          <span>App loaded — connect to a meeting to begin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
